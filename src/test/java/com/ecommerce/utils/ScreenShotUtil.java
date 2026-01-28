@@ -1,0 +1,27 @@
+package com.ecommerce.utils;
+
+import java.io.File;
+import java.io.IOException;
+
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+
+public class ScreenShotUtil {
+
+    public static void takeScreenshot(WebDriver driver, String testName) {
+
+        TakesScreenshot ts = (TakesScreenshot) driver;
+        File source = ts.getScreenshotAs(OutputType.FILE);
+
+        File destination = new File(
+                System.getProperty("user.dir") + "/screenshots/" + testName + ".png");
+
+        try {
+            FileUtils.copyFile(source, destination);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
